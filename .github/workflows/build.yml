@@ -7,6 +7,10 @@ on:
 jobs:
   build_and_publish:
     runs-on: ubuntu-latest
+    # Creating the release needs contents: write; the changelog reads merged pull requests.
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
       - name: Lint Buildkite plugin
